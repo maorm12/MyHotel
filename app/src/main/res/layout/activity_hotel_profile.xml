@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:id="@+id/tvProfileName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="שם המלון"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="10dp"/>
+
+    <ImageView
+        android:id="@+id/ivProfilePic"
+        android:layout_width="200dp"
+        android:layout_height="150dp"
+        android:src="@drawable/hotel_dan"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:id="@+id/tvProfileArea"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="אזור"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp"/>
+
+    <TextView
+        android:id="@+id/tvProfileType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="סוג"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp"/>
+
+    <TextView
+        android:id="@+id/tvProfileDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="פרטים נוספים..."
+        android:textSize="16sp"
+        android:layout_marginBottom="30dp"
+        android:gravity="center"/>
+
+    <Button
+        android:id="@+id/btnOrder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="הזמן עכשיו"
+        android:backgroundTint="#6200EE"/>
+
+    <Button
+        android:id="@+id/btnMap"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="הצג במפה 🗺️"
+        android:backgroundTint="#009688"
+        android:layout_marginTop="10dp"/>
+
+</LinearLayout>

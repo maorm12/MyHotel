@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "647811376361",
+    "firebase_url": "https://myhotel-50906-default-rtdb.firebaseio.com",
+    "project_id": "myhotel-50906",
+    "storage_bucket": "myhotel-50906.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647811376361:android:b9bac4f89742dfa4423c78",
+        "android_client_info": {
+          "package_name": "com.example.myhotel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCaXWKBUs-fsBlsAr1qM4HhfPsORrarzPk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
