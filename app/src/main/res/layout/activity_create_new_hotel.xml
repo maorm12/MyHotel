@@ -4,141 +4,159 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
-
+    android:background="#F5F5F5"
+    android:padding="16dp">
 
     <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
         android:text="הוספת מלון חדש"
         android:textColor="#333333"
         android:textSize="26sp"
         android:textStyle="bold"
-        tools:layout_editor_absoluteX="108dp"
-        tools:layout_editor_absoluteY="0dp" />
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
         android:id="@+id/etHotelName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="24dp"
         android:hint="שם המלון"
         android:inputType="textPersonName"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="55dp" />
+        android:gravity="right|center_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
-    <EditText
-        android:id="@+id/etHotelArea"
-        android:layout_width="272dp"
+    <Spinner
+        android:id="@+id/spHotelArea"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="אזור (למשל: אילת, תל אביב)"
-        tools:layout_editor_absoluteX="123dp"
-        tools:layout_editor_absoluteY="112dp" />
-
-    <EditText
-        android:id="@+id/etHotelType"
-        android:layout_width="383dp"
-        android:layout_height="59dp"
-        android:hint="סוג המלון (למשל: בוטיק, נופש)"
-        tools:layout_editor_absoluteX="28dp"
-        tools:layout_editor_absoluteY="166dp" />
-
-    <EditText
-        android:id="@+id/etHotelDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="top"
-        android:hint="תיאור המלון"
-        android:lines="3"
-        tools:layout_editor_absoluteX="51dp"
-        tools:layout_editor_absoluteY="243dp" />
+        android:layout_marginTop="16dp"
+        android:entries="@array/arrArea"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etHotelName" />
 
     <EditText
         android:id="@+id/etHotelWeb"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="41dp"
+        android:layout_marginTop="16dp"
         android:hint="קישור לאתר המלון"
         android:inputType="textUri"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="362dp" />
+        android:gravity="right|center_vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spHotelArea" />
 
-    <EditText
-        android:id="@+id/etLat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:hint="lat"
-        android:inputType="number"
-        tools:layout_editor_absoluteX="2dp"
-        tools:layout_editor_absoluteY="406dp" />
-
-    <EditText
-        android:id="@+id/etLang"
-        android:layout_width="183dp"
-        android:layout_height="41dp"
-        android:ems="10"
-        android:hint="lang"
-        android:inputType="number"
-        tools:layout_editor_absoluteX="212dp"
-        tools:layout_editor_absoluteY="411dp" />
+    <Spinner
+        android:id="@+id/spHotelType"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="16dp"
+        android:entries="@array/arrType"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etHotelWeb" />
 
     <LinearLayout
+        android:id="@+id/layoutLatLang"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
+        android:layout_marginTop="16dp"
         android:orientation="horizontal"
-        android:weightSum="2">
+        app:layout_constraintTop_toBottomOf="@+id/spHotelType">
 
+        <EditText
+            android:id="@+id/etLat"
+            android:layout_width="0dp"
+            android:layout_height="47dp"
+            android:layout_weight="1"
+            android:hint="lat"
+            android:inputType="number"
+            android:gravity="center" />
+
+        <Space
+            android:layout_width="16dp"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/etLang"
+            android:layout_width="0dp"
+            android:layout_height="47dp"
+            android:layout_weight="1"
+            android:hint="lang"
+            android:inputType="number"
+            android:gravity="center" />
     </LinearLayout>
+
+    <EditText
+        android:id="@+id/etHotelDetails"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="top|right"
+        android:hint="תיאור המלון"
+        android:lines="3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutLatLang" />
 
     <ImageView
         android:id="@+id/ivD"
-        android:layout_width="159dp"
-        android:layout_height="109dp"
-        android:layout_gravity="center"
-        android:background="#DDDDDD"
-        android:scaleType="centerCrop"
-        android:src="@android:drawable/ic_menu_gallery"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="490dp" />
-
-    <Button
-        android:id="@+id/btnGalleryD"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:backgroundTint="#2196F3"
-        android:text="גלריה"
-        tools:layout_editor_absoluteX="261dp"
-        tools:layout_editor_absoluteY="490dp" />
-
-    <Button
-        android:id="@+id/btnTakePicD"
-        android:layout_width="187dp"
-        android:layout_height="36dp"
-        android:layout_marginStart="16dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_weight="1"
-        android:backgroundTint="#4CAF50"
-        android:text="מצלמה"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.928"
+        android:background="#DDDDDD"
+        app:layout_constraintEnd_toStartOf="@+id/buttonsContainer"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="563dp" />
+        app:layout_constraintTop_toBottomOf="@+id/etHotelDetails" />
+
+    <LinearLayout
+        android:id="@+id/buttonsContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/ivD"
+        app:layout_constraintBottom_toBottomOf="@+id/ivD">
+
+        <Button
+            android:id="@+id/btnGalleryD"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#2196F3"
+            android:text="גלריה"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
+            android:id="@+id/btnTakePicD"
+            android:layout_width="130dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#4CAF50"
+            android:text="מצלמה" />
+    </LinearLayout>
 
     <Button
         android:id="@+id/btnSaveHotel"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="60dp"
-        android:layout_marginBottom="40dp"
         android:backgroundTint="#FF5722"
         android:text="שמור מלון במערכת"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:textStyle="bold"
+        android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ivD"
+        app:layout_constraintVertical_bias="1.0" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

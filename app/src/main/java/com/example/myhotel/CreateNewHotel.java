@@ -29,7 +29,7 @@ public class CreateNewHotel extends AppCompatActivity {
     private EditText etname, etArea, etDetails, etWeb, etLat, etLang;
 
     double lat,lang;
-    private Spinner spType ;
+    private Spinner spType,spArea ;
     private Button btnGallery, btnCamera, btnAddhotel;
     private ImageView ivIPic;
     private com.example.testapp.services.DatabaseService databaseService;
@@ -48,11 +48,7 @@ public class CreateNewHotel extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_create_new_hotel);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
         InitViews();
 
         /// request permission for the camera and storage
@@ -95,28 +91,31 @@ public class CreateNewHotel extends AppCompatActivity {
             public void onClick(View v) {
                 String hotelName = etname.getText().toString();
                 String hotelDetails = etDetails.getText().toString();
-                String hotelPrice = etIPrice.getText().toString();
-                String hotelType = spIType.getSelectedhotel().toString();
-                String hotelSize = etISize.getText().toString();
+                String hotelArea = spArea.getSelectedItem().toString();
+                String hotellat = etLat.getText().toString();
+                String hotelLang = etLang.getText().toString();
+                String hotelWeb=etWeb.getText().toString();
+                String hotelTYpe=spType.getSelectedItem().toString();
 
 
                 String imagePic = ImageUtil.convertTo64Base(ivIPic);
 
 
                 if (hotelName.isEmpty() || hotelDetails.isEmpty() ||
-                        hotelPrice.isEmpty() || hotelType.isEmpty() || hotelSize.isEmpty()) {
+                        hotelArea.isEmpty() || hotelWeb.isEmpty() || hotellat.isEmpty()) {
                     Toast.makeText(CreateNewHotel.this, "אנא מלא את כל השדות", Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(CreateNewHotel.this, "המוצר נוסף בהצלחה!", Toast.LENGTH_SHORT).show();
                 }
-                double price = Double.parseDouble(hotelPrice);
+                 lat = Double.parseDouble(hotellat);
+                lang = Double.parseDouble(hotelLang);
                 /// generate a new id for the hotel
                 String id = databaseService.generateHotelId();
 
 
-                Hotel newhotel = new Hotel(id, hotelName, hotelType, hotelSize, price, hotelDetails, imagePic);
-                
-              //     public Hotel(String id, String name, String area, String type, String pic, String details, String webinfo, double rate, double lat, double lng) {
+                Hotel newhotel = new Hotel(id, hotelName, hotelArea, hotelTYpe, imagePic, hotelDetails, hotelWeb,lat,lang);
+
+
 
 
 
@@ -147,8 +146,8 @@ public class CreateNewHotel extends AppCompatActivity {
 
     private void InitViews() {
         etname = findViewById(R.id.etHotelName);
-        etArea = findViewById(R.id.etHotelArea);
-        spType = findViewById(R.id.spArea);
+        spArea = findViewById(R.id.spHotelArea);
+        spType = findViewById(R.id.spHotelType);
         etDetails = findViewById(R.id.etHotelDetails);
         etLang = findViewById(R.id.etLang);
         etLat=findViewById(R.id.etLat);

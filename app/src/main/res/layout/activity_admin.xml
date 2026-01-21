@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:background="#F0F0F0"
+    tools:context=".AdminActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="דף מנהל"
+        android:textSize="40sp"
+        android:textStyle="bold"
+        android:textColor="#001B96"
+        android:layout_marginBottom="50dp"/>
+
+    <Button
+        android:id="@+id/btnGoCreateNewHotel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="יצירת מלון חדש"
+        android:textSize="18sp"
+        android:onClick="goCreateHotel"
+        android:layout_marginBottom="15dp"/>
+
+    <Button
+        android:id="@+id/btnGoHotelList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="מלונות"
+        android:textSize="18sp"
+        android:layout_marginBottom="15dp"/>
+
+    <Button
+        android:id="@+id/btnGoUserList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="משתמשים"
+        android:textSize="18sp"
+        android:layout_marginBottom="15dp"/>
+
+</LinearLayout>

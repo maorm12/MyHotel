@@ -43,7 +43,7 @@ public class DatabaseService {
 
     /// paths for different data types in the database
     /// @see DatabaseService#readData(String)
-    private static final String USERS_PATH = "users",
+    private static final String USERS_PATH = "Users",
                                 HOTELS_PATH = "hotel",
                                 CARTS_PATH = "carts";
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="arrType">
+        <item>נופש</item>
+        <item>בוטיק</item>
+        <item>פאר</item>
+        <item>יוקרה</item>
+
+    </string-array>
+
+    <string-array name="arrArea">
+        <item>ים המלח</item>
+        <item>צפון</item>
+        <item>ירושלים</item>
+        <item>תל אביב</item>
+        <item>אילת</item>
+
+
+    </string-array>
+
+
+</resources>

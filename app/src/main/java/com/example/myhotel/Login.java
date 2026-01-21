@@ -1,6 +1,8 @@
 package com.example.myhotel;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -24,10 +26,15 @@ public class Login extends AppCompatActivity { // שים לב: אם לקובץ �
     private TextView tvRegisterLink;
     private FirebaseAuth mAuth;
 
+    public static final String MyPREFERENCES = "MyPrefs";
+    SharedPreferences sharedpreferences;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        sharedpreferences = getSharedPreferences(MyPREFERENCES, Context.MODE_PRIVATE);
+
 
         // 1. חיבור למסד הנתונים של פיירבייס
         mAuth = FirebaseAuth.getInstance();
@@ -37,6 +44,13 @@ public class Login extends AppCompatActivity { // שים לב: אם לקובץ �
         etPassword = findViewById(R.id.etPasswordLogin);
         btnLogin = findViewById(R.id.btnLogin);
         tvRegisterLink = findViewById(R.id.tvRegisterLink);
+
+        String email2=sharedpreferences.getString("email","");
+        String pass2=sharedpreferences.getString("password","");
+        etEmail.setText(email2);
+        etPassword.setText(pass2);
+
+
 
         // 3. מה קורה כשלוחצים על כפתור התחברות
         btnLogin.setOnClickListener(new View.OnClickListener() {
@@ -80,10 +94,22 @@ public class Login extends AppCompatActivity { // שים לב: אם לקובץ �
                             // התחברות הצליחה!
                             Toast.makeText(Login.this, "התחברת בהצלחה!", Toast.LENGTH_SHORT).show();
 
+                            SharedPreferences.Editor editor = sharedpreferences.edit();
+                            editor.putString("email", email);
+                            editor.putString("password", password);
+                            editor.apply();
+
+
+                            if(email.equals("maorm11@gmail.com")&& password.equals("123456")){
+
+                                Intent intent = new Intent(Login.this, AdminActivity.class);
+                                startActivity(intent);
+                            }
+
                             // מעבר למסך הבית
-                            Intent intent = new Intent(Login.this, UserPage.class);
+                            Intent intent = new Intent(Login.this, AdminActivity.class);
                             startActivity(intent);
-                            finish(); // מונע חזרה למסך ההתחברות
+
                         } else {
                             // התחברות נכשלה (סיסמה לא נכונה או משתמש לא קיים)
                             Toast.makeText(Login.this, "שגיאה בהתחברות: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();

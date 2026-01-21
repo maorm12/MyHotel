@@ -11,6 +11,8 @@ public class Hotel implements Serializable {
     private String details;
     private String webinfo;
     private double rate;
+    protected  double sumRate;
+    protected  int numberOfReviews;
 
     // --- תוספת בשביל מפה ---
     private double lat; // קו רוחב
@@ -20,8 +22,7 @@ public class Hotel implements Serializable {
     public Hotel() {
     }
 
-    // בנאי מעודכן עם מיקום
-    public Hotel(String id, String name, String area, String type, String pic, String details, String webinfo, double rate, double lat, double lng) {
+    public Hotel(String id, String name, String area, String type, String pic, String details, String webinfo, double rate, double sumRate, int numberOfReviews, double lat, double lng) {
         this.id = id;
         this.name = name;
         this.area = area;
@@ -30,6 +31,23 @@ public class Hotel implements Serializable {
         this.details = details;
         this.webinfo = webinfo;
         this.rate = rate;
+        this.sumRate = sumRate;
+        this.numberOfReviews = numberOfReviews;
+        this.lat = lat;
+        this.lng = lng;
+    }
+
+    public Hotel(String id, String name, String area, String type, String pic, String details, String webinfo,  double lat, double lng) {
+        this.id = id;
+        this.name = name;
+        this.area = area;
+        this.type = type;
+        this.pic = pic;
+        this.details = details;
+        this.webinfo = webinfo;
+        this.rate = 0.0;
+        this.sumRate = 0.0;
+        this.numberOfReviews = 0;
         this.lat = lat;
         this.lng = lng;
     }
