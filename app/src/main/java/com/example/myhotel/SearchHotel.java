@@ -6,32 +6,29 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.Toast;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView; // שים לב לייבוא החדש
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 import com.example.myhotel.model.Hotel;
-import com.example.myhotel.model.HotelAdapter;
+import com.example.myhotel.model.HotelAdapter; // וודא שהנתיב נכון
+import com.example.testapp.services.DatabaseService; // השירות שלך
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SearchHotel extends AppCompatActivity {
 
     Spinner spArea;
     Button btnSearch, btnShowAll;
-    RecyclerView rvHotels; // שינינו מ-ListView ל-RecyclerView
+    RecyclerView rvHotels;
 
     ArrayList<Hotel> allHotels = new ArrayList<>();
     ArrayList<Hotel> filteredHotels = new ArrayList<>();
     HotelAdapter adapter;
 
-    DatabaseReference mRef;
+    // משתמשים בשירות במקום ברפרנס ישיר
+    DatabaseService dbService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,18 +40,21 @@ public class SearchHotel extends AppCompatActivity {
         btnShowAll = findViewById(R.id.btnShowAll);
         rvHotels = findViewById(R.id.rvHotels);
 
-        // --- הגדרת ה-RecyclerView (חובה!) ---
+        // הגדרת ה-RecyclerView
         rvHotels.setLayoutManager(new LinearLayoutManager(this));
         rvHotels.setHasFixedSize(true);
-        // -------------------------------------
 
+        // הגדרת הספינר
         String[] areas = {"הכל", "אילת", "תל אביב", "ירושלים", "צפון", "ים המלח"};
         ArrayAdapter<String> spAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, areas);
         spAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spArea.setAdapter(spAdapter);
 
-        mRef = FirebaseDatabase.getInstance().getReference("Hotels");
-        loadHotelsFromFirebase();
+        // אתחול השירות
+        dbService = DatabaseService.getInstance();
+
+        // טעינת הנתונים
+        loadHotels();
 
         btnSearch.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -66,31 +66,36 @@ public class SearchHotel extends AppCompatActivity {
         btnShowAll.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // מציג את כל הרשימה המקורית
                 adapter = new HotelAdapter(SearchHotel.this, allHotels);
                 rvHotels.setAdapter(adapter);
             }
         });
     }
 
-    private void loadHotelsFromFirebase() {
-        mRef.addValueEventListener(new ValueEventListener() {
+    // הוספתי את onResume כדי שהרשימה תתעדכן כשחוזרים ממסך הוספה
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadHotels();
+    }
+
+    private void loadHotels() {
+        // שימוש בפונקציה המוכנה שלך מה-DatabaseService
+        dbService.getHotelList(new DatabaseService.DatabaseCallback<List<Hotel>>() {
             @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
+            public void onCompleted(List<Hotel> hotels) {
                 allHotels.clear();
-                for (DataSnapshot data : snapshot.getChildren()) {
-                    Hotel hotel = data.getValue(Hotel.class);
-                    if (hotel != null) {
-                        allHotels.add(hotel);
-                    }
-                }
-                // יצירת המתאם החדש
+                allHotels.addAll(hotels);
+
+                // אתחול האדפטר עם הנתונים שהגיעו
                 adapter = new HotelAdapter(SearchHotel.this, allHotels);
                 rvHotels.setAdapter(adapter);
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(SearchHotel.this, "שגיאה בטעינה", Toast.LENGTH_SHORT).show();
+            public void onFailed(Exception e) {
+                Toast.makeText(SearchHotel.this, "שגיאה בטעינת נתונים", Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -103,7 +108,8 @@ public class SearchHotel extends AppCompatActivity {
         } else {
             filteredHotels.clear();
             for (Hotel h : allHotels) {
-                if (h.getArea() != null && h.getArea().equals(selectedArea)) {
+                // בדיקה שהאזור לא ריק ושהוא תואם לבחירה
+                if (h.getArea() != null && h.getArea().trim().equals(selectedArea)) {
                     filteredHotels.add(h);
                 }
             }

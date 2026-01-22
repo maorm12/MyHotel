@@ -100,14 +100,14 @@ public class Login extends AppCompatActivity { // שים לב: אם לקובץ �
                             editor.apply();
 
 
-                            if(email.equals("maorm11@gmail.com")&& password.equals("123456")){
+                            if(email.equals("maorm@11gmail.com")&& password.equals("123456")){
 
                                 Intent intent = new Intent(Login.this, AdminActivity.class);
                                 startActivity(intent);
                             }
 
                             // מעבר למסך הבית
-                            Intent intent = new Intent(Login.this, AdminActivity.class);
+                            Intent intent = new Intent(Login.this, UserPage.class);
                             startActivity(intent);
 
                         } else {
