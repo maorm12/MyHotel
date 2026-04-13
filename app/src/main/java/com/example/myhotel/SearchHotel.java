@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myhotel.model.Hotel;
 import com.example.myhotel.model.HotelAdapter; // וודא שהנתיב נכון
-import com.example.testapp.services.DatabaseService; // השירות שלך
+import com.example.myhotel.services.DatabaseService; // השירות שלך
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +43,9 @@ public class SearchHotel extends AppCompatActivity {
         // הגדרת ה-RecyclerView
         rvHotels.setLayoutManager(new LinearLayoutManager(this));
         rvHotels.setHasFixedSize(true);
+
+        adapter = new HotelAdapter(SearchHotel.this, allHotels);
+        rvHotels.setAdapter(adapter);
 
         // הגדרת הספינר
         String[] areas = {"הכל", "אילת", "תל אביב", "ירושלים", "צפון", "ים המלח"};
@@ -89,8 +92,8 @@ public class SearchHotel extends AppCompatActivity {
                 allHotels.addAll(hotels);
 
                 // אתחול האדפטר עם הנתונים שהגיעו
-                adapter = new HotelAdapter(SearchHotel.this, allHotels);
-                rvHotels.setAdapter(adapter);
+                adapter.notifyDataSetChanged();
+
             }
 
             @Override

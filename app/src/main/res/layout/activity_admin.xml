@@ -33,6 +33,7 @@
         android:layout_height="wrap_content"
         android:text="מלונות"
         android:textSize="18sp"
+        android:onClick="goShowHotels"
         android:layout_marginBottom="15dp"/>
 
     <Button

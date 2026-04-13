@@ -12,6 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.myhotel.HotelProfile;
 import com.example.myhotel.R;
+import com.example.myhotel.utils.ImageUtil;
+
 import java.util.List;
 
 public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHolder> {
@@ -45,21 +47,15 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
         if (picName != null && !picName.isEmpty()) {
             picName = picName.trim(); // מנקה רווחים
 
-            // אנחנו מחפשים תמונה בשם picName בתיקיית drawable
-            int resId = context.getResources().getIdentifier(picName, "drawable", context.getPackageName());
 
-            if (resId != 0) {
-                // הצלחה! מציגים תמונה
-                holder.ivPic.setImageResource(resId);
-            } else {
-                // כישלון! מציגים גלריה
-                holder.ivPic.setImageResource(android.R.drawable.ic_menu_gallery);
-
+            holder.ivPic.setImageBitmap(ImageUtil.convertFrom64base(picName));
+        }
+        else{
                 // ה"מרגל" - הודעה שתגיד לנו מה השתבש
                 // זה יקפוץ רק אם הוא לא מוצא את התמונה
                 Toast.makeText(context, "לא מוצא את הקובץ: " + picName, Toast.LENGTH_LONG).show();
-            }
-        } else {
+
+
             holder.ivPic.setImageResource(android.R.drawable.ic_menu_gallery);
         }
 

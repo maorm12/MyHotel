@@ -1,4 +1,4 @@
-package com.example.testapp.services;
+package com.example.myhotel.services;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
