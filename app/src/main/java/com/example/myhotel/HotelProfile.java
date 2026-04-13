@@ -1,6 +1,9 @@
 package com.example.myhotel;
 
+import static androidx.core.app.ActivityCompat.startActivityForResult;
+
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -8,8 +11,13 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.myhotel.model.Hotel;
+import com.example.myhotel.services.DatabaseService;
+import com.example.myhotel.utils.ImageUtil;
 
 public class HotelProfile extends AppCompatActivity {
 
@@ -18,10 +26,22 @@ public class HotelProfile extends AppCompatActivity {
     Button btnOrder, btnMap;
     Hotel currentHotel;
 
+
+
+    private ActivityResultLauncher<Intent> captureImageLauncher;
+    int SELECT_PICTURE = 200;
+
+
+    DatabaseService databaseService;
+
+    Button btnGallery;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_hotel_profile);
+
+        databaseService=DatabaseService.getInstance();
 
         // 1. חיבור לרכיבים
         tvName = findViewById(R.id.tvProfileName);
@@ -31,6 +51,27 @@ public class HotelProfile extends AppCompatActivity {
         ivProfilePic = findViewById(R.id.ivProfilePic);
         btnOrder = findViewById(R.id.btnOrder);
         btnMap = findViewById(R.id.btnMap);
+
+        btnGallery = findViewById(R.id.btnGoGalerry);
+
+
+
+
+
+
+        captureImageLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        Bitmap bitmap = (Bitmap) result.getData().getExtras().get("data");
+                        ivProfilePic.setImageBitmap(bitmap);
+                    }
+                });
+
+        btnGallery.setOnClickListener(v -> imageChooser());
+
+
+        String imagePic = ImageUtil.convertTo64Base(ivProfilePic);
 
         // 2. קבלת הנתונים
         if (getIntent().getExtras() != null) {
@@ -53,7 +94,7 @@ public class HotelProfile extends AppCompatActivity {
 
                     if (resId != 0) {
                         // מציגים את התמונה שנמצאה
-                        ivProfilePic.setImageResource(resId);
+                        ivProfilePic.setImageBitmap( ImageUtil.convertFrom64base(currentHotel.getPic()));
                     } else {
                         // לא נמצא - מציגים ברירת מחדל
                         ivProfilePic.setImageResource(android.R.drawable.ic_menu_gallery);
@@ -87,4 +128,41 @@ public class HotelProfile extends AppCompatActivity {
             }
         });
     }
+
+
+
+
+void imageChooser() {
+    Intent i = new Intent();
+    i.setType("image/*");
+    i.setAction(Intent.ACTION_GET_CONTENT);
+    startActivityForResult(Intent.createChooser(i, "Select Picture"), SELECT_PICTURE);
+}
+
+@Override
+public void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (resultCode == RESULT_OK && requestCode == SELECT_PICTURE) {
+        Uri selectedImageUri = data.getData();
+        if (null != selectedImageUri) {
+            ivProfilePic.setImageURI(selectedImageUri);
+        }
+    }
+
+    String imagePic = ImageUtil.convertTo64Base(ivProfilePic);
+
+    currentHotel.setPic(imagePic);
+
+    databaseService.updateHotel(currentHotel, new DatabaseService.DatabaseCallback<Void>() {
+        @Override
+        public void onCompleted(Void object) {
+
+        }
+
+        @Override
+        public void onFailed(Exception e) {
+
+        }
+    });
+}
 }

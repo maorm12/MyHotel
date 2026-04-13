@@ -447,6 +447,19 @@ public class DatabaseService {
         deleteData(HOTELS_PATH + "/" + hotelId, callback);
     }
 
+
+
+    /// update food in the database
+    /// @param hotel the hotel object to create
+    /// @param callback the callback to call when the operation is completed
+    ///              the callback will receive void
+    ///             if the operation fails, the callback will receive an exception
+    /// @see DatabaseCallback
+    /// @see Hotel
+    public void updateHotel(@NotNull final Hotel hotel, @Nullable final DatabaseCallback<Void> callback) {
+        writeData(HOTELS_PATH + "/" + hotel.getId(), hotel, callback);
+    }
+
     // endregion hotel section
 
 

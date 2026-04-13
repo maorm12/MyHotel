@@ -63,4 +63,10 @@
         android:backgroundTint="#009688"
         android:layout_marginTop="10dp"/>
 
+    <Button
+        android:id="@+id/btnGoGalerry"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Button" />
+
 </LinearLayout>

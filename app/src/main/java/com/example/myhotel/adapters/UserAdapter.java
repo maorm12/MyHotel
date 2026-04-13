@@ -1,4 +1,4 @@
-package com.example.myhotel.model;
+package com.example.myhotel.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.myhotel.R;
+import com.example.myhotel.model.User;
 import com.google.android.material.chip.Chip;
 
 import java.util.ArrayList;

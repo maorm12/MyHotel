@@ -13,8 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import android.widget.TextView;
 
-import com.example.myhotel.R;
-import com.example.myhotel.model.UserAdapter;
+import com.example.myhotel.adapters.UserAdapter;
 import com.example.myhotel.model.User;
 import com.example.myhotel.services.DatabaseService;
 
