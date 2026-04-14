@@ -22,6 +22,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.MutableData;
 import com.google.firebase.database.Transaction;
+import com.google.firebase.database.ValueEventListener;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -461,6 +462,145 @@ public class DatabaseService {
     }
 
     // endregion hotel section
+    // ==========================================
+    // פעולות חדשות: דירוג ומועדפים
+    // ==========================================
+
+    /**
+     * עדכון דירוג למלון וחישוב ממוצע חדש
+     */
+    public void addRatingToHotel(Hotel hotel, float newRating, final DatabaseCallback<Void> callback) {
+        // עכשיו הפונקציות האלו מזוהות כי הוספנו אותן ל-Hotel.java
+        double currentSum = hotel.getSumRate();
+        int currentCount = hotel.getNumberOfReviews();
+
+        hotel.setSumRate(currentSum + (double) newRating);
+        hotel.setNumberOfReviews(currentCount + 1);
+
+        double newAverage = hotel.getSumRate() / (double) hotel.getNumberOfReviews();
+        hotel.setRate(newAverage);
+
+        // שימוש בפונקציה הציבורית הקיימת שלך לעדכון
+        updateHotel(hotel, callback);
+    }
+
+    /**
+     * שמירה או הסרה של מלון מהמועדפים של המשתמש המחובר
+     */
+    public void toggleFavorite(String hotelId, boolean shouldAdd, final DatabaseCallback<Void> callback) {
+        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        DatabaseReference favRef = FirebaseDatabase.getInstance().getReference("Users")
+                .child(userId)
+                .child("favorites")
+                .child(hotelId);
+
+        if (shouldAdd) {
+            favRef.setValue(true).addOnCompleteListener(new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if (task.isSuccessful() && callback != null) {
+                        callback.onCompleted(null);
+                    } else if (callback != null) {
+                        callback.onFailed(task.getException());
+                    }
+                }
+            });
+        } else {
+            favRef.removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if (task.isSuccessful() && callback != null) {
+                        callback.onCompleted(null);
+                    } else if (callback != null) {
+                        callback.onFailed(task.getException());
+                    }
+                }
+            });
+        }
+    }
+
+    /**
+     * בדיקה האם מלון מסוים נמצא במועדפים של המשתמש
+     */
+    public void isHotelFavorite(String hotelId, final DatabaseCallback<Boolean> callback) {
+        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        DatabaseReference favRef = FirebaseDatabase.getInstance().getReference("Users")
+                .child(userId)
+                .child("favorites")
+                .child(hotelId);
+
+        favRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (callback != null) {
+                    callback.onCompleted(snapshot.exists());
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                if (callback != null) {
+                    callback.onFailed(error.toException());
+                }
+            }
+        });
+
+    }
+    /**
+     * משיכת כל המלונות שהמשתמש המחובר סימן כמועדפים
+     */
+    public void getFavoriteHotels(final DatabaseCallback<List<Hotel>> callback) {
+        String userId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        // 1. ניגשים לנתיב המועדפים של המשתמש: Users/UID/favorites
+        databaseReference.child(USERS_PATH).child(userId).child("favorites")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        List<String> favIds = new ArrayList<>();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            // אם הערך קיים, נשמור את ה-ID (המפתח) של המלון
+                            favIds.add(child.getKey());
+                        }
+
+                        // 2. עכשיו כשיש לנו רשימת IDs, נמשוך את האובייקטים המלאים של המלונות
+                        fetchHotelsByListOfIds(favIds, callback);
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        if (callback != null) callback.onFailed(error.toException());
+                    }
+                });
+    }
+
+    /**
+     * פונקציית עזר פנימית שמקבלת רשימת IDs ומחזירה רשימת אובייקטי Hotel
+     */
+    private void fetchHotelsByListOfIds(List<String> favIds, final DatabaseCallback<List<Hotel>> callback) {
+        // ניגשים לכל המלונות (HOTELS_PATH אצלך הוא "hotel")
+        databaseReference.child(HOTELS_PATH).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                List<Hotel> favHotels = new ArrayList<>();
+                for (DataSnapshot hotelSnapshot : snapshot.getChildren()) {
+                    Hotel hotel = hotelSnapshot.getValue(Hotel.class);
+                    // אם המלון קיים וה-ID שלו נמצא ברשימת המועדפים שלנו
+                    if (hotel != null && favIds.contains(hotel.getId())) {
+                        favHotels.add(hotel);
+                    }
+                }
+                if (callback != null) callback.onCompleted(favHotels);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                if (callback != null) callback.onFailed(error.toException());
+            }
+        });
+    }
 
 
 

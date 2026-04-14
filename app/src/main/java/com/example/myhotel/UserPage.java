@@ -48,15 +48,16 @@ public class UserPage extends AppCompatActivity {
         }
     }
 
-    //
+    // מעבר למסך חיפוש מלונות
     public void searchHotels(View view) {
         Intent intent = new Intent(this, SearchHotel.class);
         startActivity(intent);
     }
 
+    // מעבר למסך המלונות המועדפים (השמורים)
     public void myHotels(View view) {
-        // Intent intent = new Intent(this, MyHotels.class);
-        // startActivity(intent);
-        Toast.makeText(this, "המלונות שלי - בקרוב", Toast.LENGTH_SHORT).show();
+        // כאן אנחנו מחברים את ה-Activity החדש שיצרת
+        Intent intent = new Intent(this, FavoritesActivity.class);
+        startActivity(intent);
     }
 }

@@ -83,4 +83,19 @@ public class Hotel implements Serializable {
 
     public double getLng() { return lng; }
     public void setLng(double lng) { this.lng = lng; }
+    public double getSumRate() {
+        return sumRate;
+    }
+
+    public void setSumRate(double sumRate) {
+        this.sumRate = sumRate;
+    }
+
+    public int getNumberOfReviews() {
+        return numberOfReviews;
+    }
+
+    public void setNumberOfReviews(int numberOfReviews) {
+        this.numberOfReviews = numberOfReviews;
+    }
 }
