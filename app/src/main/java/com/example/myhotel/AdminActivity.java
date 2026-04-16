@@ -33,4 +33,9 @@ public class AdminActivity extends AppCompatActivity {
         Intent intent = new Intent(AdminActivity.this, SearchHotel.class);
         startActivity(intent);
     }
+    public void goUserList(View view) {
+        Intent intent = new Intent(AdminActivity.this, UsersListActivity.class);
+        startActivity(intent);
+    }
+
 }

@@ -18,6 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.myhotel.R;
 import com.example.myhotel.model.User;
 import com.example.myhotel.services.DatabaseService;
+import com.google.firebase.auth.FirebaseAuth;
 
 
 public class UserProfileActivity extends AppCompatActivity implements View.OnClickListener {
@@ -34,6 +35,10 @@ public class UserProfileActivity extends AppCompatActivity implements View.OnCli
 
  DatabaseService databaseService;
 
+ FirebaseAuth firebaseAuth;
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,10 +50,10 @@ public class UserProfileActivity extends AppCompatActivity implements View.OnCli
             return insets;
         });
 
+        firebaseAuth=FirebaseAuth.getInstance();
+        selectedUid=firebaseAuth.getUid();
 
-        selectedUid = getIntent().getStringExtra("USER_UID");
-
-
+        databaseService=DatabaseService.getInstance();
 
 
 
@@ -155,15 +160,13 @@ public class UserProfileActivity extends AppCompatActivity implements View.OnCli
         selectedUser.setFname(firstName);
         selectedUser.setLname(lastName);
         selectedUser.setPhone(phone);
-        selectedUser.setEmail(email);
-        selectedUser.setPass(password);
+
 
         // Update the user data in the authentication
         Log.d(TAG, "Updating user profile");
         Log.d(TAG, "Selected user UID: " + selectedUser.getUid());
         Log.d(TAG, "Is current user: " + isCurrentUser);
-        Log.d(TAG, "User email: " + selectedUser.getEmail());
-        Log.d(TAG, "User password: " + selectedUser.getPass());
+
 
 
 

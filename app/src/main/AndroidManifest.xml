@@ -27,6 +27,14 @@
         <activity
             android:name=".AdminActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".UserProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UsersListActivity"
+            android:exported="false" />
         <activity
             android:name=".HotelAdd"
             android:exported="false" />

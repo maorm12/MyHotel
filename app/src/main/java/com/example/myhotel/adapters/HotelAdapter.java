@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar;
 import android.widget.TextView;
 import android.widget.Toast; // הוספנו את זה
 import androidx.annotation.NonNull;
@@ -47,6 +48,7 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
         holder.tvName.setText(hotel.getName());
         holder.tvArea.setText(hotel.getArea());
         holder.tvType.setText(hotel.getType());
+        holder.ratingBar.setRating((float) hotel.getRate());
 
         // --- קוד עם "מרגל" (DEBUG) ---
         String picName = hotel.getPic();
@@ -105,6 +107,8 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
 
     public static class HotelViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvArea, tvType;
+
+        RatingBar ratingBar;
         ImageView ivPic;
 
         public HotelViewHolder(@NonNull View itemView) {
@@ -113,6 +117,7 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
             tvArea = itemView.findViewById(R.id.tvHotelArea);
             tvType = itemView.findViewById(R.id.tvHotelType);
             ivPic = itemView.findViewById(R.id.ivHotelPic);
+            ratingBar=itemView.findViewById(R.id.rbHotelRate);
         }
     }
 }

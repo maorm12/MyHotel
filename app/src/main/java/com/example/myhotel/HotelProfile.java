@@ -139,7 +139,7 @@ public class HotelProfile extends AppCompatActivity {
         });
 
         // 7. לחיצה על התמונה כדי להחליף אותה (גלריה)
-        ivProfilePic.setOnClickListener(v -> imageChooser());
+        // ivProfilePic.setOnClickListener(v -> imageChooser());
     }
 
     /**
