@@ -1,48 +1,155 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="20dp"
-    android:background="#F0F0F0"
+    android:background="@drawable/bg_splash"
     tools:context=".AdminActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="דף מנהל"
-        android:textSize="40sp"
-        android:textStyle="bold"
-        android:textColor="#001B96"
-        android:layout_marginBottom="50dp"/>
-
-    <Button
-        android:id="@+id/btnGoCreateNewHotel"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="יצירת מלון חדש"
-        android:textSize="18sp"
-        android:onClick="goCreateHotel"
-        android:layout_marginBottom="15dp"/>
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
 
-    <Button
-        android:id="@+id/btnGoHotelList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="מלונות"
-        android:textSize="18sp"
-        android:onClick="goShowHotels"
-        android:layout_marginBottom="15dp"/>
+        <!-- אייקון מנהל -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⚙️"
+            android:textSize="56sp"
+            android:layout_marginBottom="8dp" />
 
-    <Button
-        android:id="@+id/btnGoUserList"
-        android:onClick="goUserList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="משתמשים"
-        android:textSize="18sp"
-        android:layout_marginBottom="15dp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="דף מנהל"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="6dp" />
 
-</LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ניהול מלונות ומשתמשים"
+            android:textSize="14sp"
+            android:textColor="#B0C4DE"
+            android:layout_marginBottom="40dp" />
+
+        <!-- יצירת מלון -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnGoCreateNewHotel"
+            android:layout_width="300dp"
+            android:layout_height="80dp"
+            android:layout_marginBottom="14dp"
+            android:onClick="goCreateHotel"
+            app:cardBackgroundColor="#1A3A8F"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏨"
+                    android:textSize="28sp"
+                    android:layout_marginEnd="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="יצירת מלון חדש"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- רשימת מלונות -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnGoHotelList"
+            android:layout_width="300dp"
+            android:layout_height="80dp"
+            android:layout_marginBottom="14dp"
+            android:onClick="goShowHotels"
+            app:cardBackgroundColor="#1A3A8F"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔍"
+                    android:textSize="28sp"
+                    android:layout_marginEnd="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="מלונות"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- רשימת משתמשים -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnGoUserList"
+            android:layout_width="300dp"
+            android:layout_height="80dp"
+            android:onClick="goUserList"
+            app:cardBackgroundColor="#1A3A8F"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👥"
+                    android:textSize="28sp"
+                    android:layout_marginEnd="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="משתמשים"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</RelativeLayout>

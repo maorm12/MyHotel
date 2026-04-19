@@ -1,121 +1,252 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:gravity="center_horizontal">
+    android:background="#F0F4FF">
 
-    <RelativeLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp">
+        android:layout_height="230dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <TextView
-            android:id="@+id/tvProfileName"
-            android:layout_width="wrap_content"
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed"
+            app:contentScrim="#0D1B6E"
+            app:expandedTitleMarginStart="16dp"
+            app:expandedTitleMarginBottom="40dp"
+            app:expandedTitleTextAppearance="@style/TextAppearance.AppCompat.Headline">
+
+            <ImageView
+                android:id="@+id/ivProfilePic"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/hotel_dan"
+                android:scaleType="centerCrop"
+                app:layout_collapseMode="parallax" />
+
+            <androidx.appcompat.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:navigationIcon="?attr/homeAsUpIndicator">
+
+                <ImageButton
+                    android:id="@+id/btnFavorite"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_gravity="end"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_fav_border"
+                    android:tint="#FF5252"
+                    android:contentDescription="שמור במועדפים" />
+
+            </androidx.appcompat.widget.Toolbar>
+
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:text="שם המלון"
-            android:textSize="30sp"
-            android:textStyle="bold"/>
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <ImageButton
-            android:id="@+id/btnFavorite"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_alignParentEnd="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_fav_border"
-            android:tint="#ED0707"
-            android:contentDescription="שמור במועדפים" />
-    </RelativeLayout>
+            <!-- כרטיס פרטי מלון -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF">
 
-    <ImageView
-        android:id="@+id/ivProfilePic"
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:src="@drawable/hotel_dan"
-        android:scaleType="centerCrop"
-        android:layout_marginBottom="10dp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:gravity="center_horizontal">
 
-    <RatingBar
-        android:id="@+id/rbHotelRating"
-        style="?android:attr/ratingBarStyleIndicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:numStars="5"
-        android:stepSize="0.1"
-        android:isIndicator="true"
-        android:layout_marginBottom="10dp"/>
+                    <TextView
+                        android:id="@+id/tvProfileName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="שם המלון"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="#0D1B6E"
+                        android:layout_marginBottom="8dp" />
 
-    <TextView
-        android:id="@+id/tvProfileArea"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="אזור"
-        android:textSize="18sp"
-        android:layout_marginBottom="5dp"/>
+                    <RatingBar
+                        android:id="@+id/rbHotelRating"
+                        style="?android:attr/ratingBarStyleIndicator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:numStars="5"
+                        android:stepSize="0.1"
+                        android:isIndicator="true"
+                        android:layout_marginBottom="10dp" />
 
-    <TextView
-        android:id="@+id/tvProfileType"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="סוג"
-        android:textSize="18sp"
-        android:layout_marginBottom="5dp"/>
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
 
-    <TextView
-        android:id="@+id/tvProfileDetails"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="פרטים נוספים..."
-        android:textSize="16sp"
-        android:layout_marginBottom="20dp"
-        android:gravity="center"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📍 "
+                            android:textSize="15sp" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#DDDDDD"
-        android:layout_marginBottom="20dp"/>
+                        <TextView
+                            android:id="@+id/tvProfileArea"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="אזור"
+                            android:textSize="15sp"
+                            android:textColor="#444444" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="דרג את החוויה שלך:"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="5dp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="  •  "
+                            android:textColor="#BBBBBB"
+                            android:textSize="15sp" />
 
-    <RatingBar
-        android:id="@+id/rbUserRate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:numStars="5"
-        android:stepSize="1.0"
-        android:layout_marginBottom="10dp"/>
+                        <TextView
+                            android:id="@+id/tvProfileType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="סוג"
+                            android:textSize="15sp"
+                            android:textColor="#444444" />
 
-    <Button
-        android:id="@+id/btnSubmitRating"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="שלח דירוג"
-        android:layout_marginBottom="20dp" />
+                    </LinearLayout>
 
-    <Button
-        android:id="@+id/btnOrder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="הזמן עכשיו"
-        android:backgroundTint="#6200EE"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#EEEEEE"
+                        android:layout_marginVertical="8dp" />
 
-    <Button
-        android:id="@+id/btnMap"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="הצג במפה 🗺️"
-        android:backgroundTint="#009688"
-        android:layout_marginTop="10dp"/>
+                    <TextView
+                        android:id="@+id/tvProfileDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="פרטים נוספים..."
+                        android:textSize="15sp"
+                        android:textColor="#555555"
+                        android:lineSpacingMultiplier="1.4"
+                        android:gravity="center" />
 
-</LinearLayout>
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- כרטיס דירוג -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp"
+                    android:gravity="center_horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="דרג את החוויה שלך"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="#0D1B6E"
+                        android:layout_marginBottom="10dp" />
+
+                    <RatingBar
+                        android:id="@+id/rbUserRate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:numStars="5"
+                        android:stepSize="1.0"
+                        android:layout_marginBottom="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSubmitRating"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="שלח דירוג"
+                        android:textSize="15sp"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        app:strokeColor="#0D1B6E"
+                        android:textColor="#0D1B6E"
+                        app:cornerRadius="12dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- כרטיס כפתורי פעולה -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOrder"
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:text="🛎️  הזמן עכשיו"
+                        android:textSize="17sp"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="#0D1B6E"
+                        app:cornerRadius="16dp"
+                        android:layout_marginBottom="10dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMap"
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:text="🗺️  הצג במפה"
+                        android:textSize="17sp"
+                        android:textColor="#FFFFFF"
+                        app:backgroundTint="#00897B"
+                        app:cornerRadius="16dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,62 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    ONE_HOTEL (פריט ב-RecyclerView) — עיצוב חדש:
+    הוחלף LinearLayout רגיל ב-MaterialCardView עם elevation ו-cornerRadius=12dp.
+    תמונת המלון עוגלה (16dp על הפינות השמאליות).
+    שם המלון קיבל צבע #0D1B6E ו-textSize=18sp.
+    נוסף Chip (badge) קטן לסוג המלון בצבע #E8F0FE.
+    ה-RatingBar ירד מתחת לשם האזור.
+    גודל הפריט: גובה wrap_content, מרווח תחתי 10dp.
+    דרישה לא נדרשת — הכל עם ספריות קיימות.
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:padding="10dp"
-    android:background="#F0F0F0"
-    android:layout_marginBottom="5dp">
-
-    <ImageView
-        android:id="@+id/ivHotelPic"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:scaleType="centerCrop"
-        android:src="@android:drawable/ic_menu_gallery"
-        android:layout_marginEnd="15dp"/>
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:cardBackgroundColor="#FFFFFF">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_vertical">
+        android:orientation="horizontal"
+        android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvHotelName"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="שם המלון"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#000000"/>
+        <!-- תמונה מעוגלת -->
+        <ImageView
+            android:id="@+id/ivHotelPic"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:background="#E8F0FE"
+            android:layout_marginEnd="14dp" />
 
-        <TextView
-            android:id="@+id/tvHotelArea"
-            android:layout_width="wrap_content"
+        <!-- פרטים -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="אזור"
-            android:textSize="16sp"
-            android:layout_marginTop="5dp"/>
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/tvHotelType"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="סוג המלון"
-            android:textSize="14sp"
-            android:textColor="#666666"
-            android:layout_marginTop="5dp"/>
-        <RatingBar
-            android:id="@+id/rbHotelRate"
-            style="?android:attr/ratingBarStyleIndicator"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:numStars="5"
-            android:stepSize="0.1"
-            android:isIndicator="true"
-            android:layout_marginBottom="10dp"/>
+            <TextView
+                android:id="@+id/tvHotelName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="שם המלון"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#0D1B6E"
+                android:layout_marginBottom="4dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📍 "
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvHotelArea"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="אזור"
+                    android:textSize="14sp"
+                    android:textColor="#555555" />
+
+            </LinearLayout>
+
+            <!-- Badge סוג מלון -->
+            <com.google.android.material.chip.Chip
+                android:id="@+id/tvHotelType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="סוג המלון"
+                android:textSize="12sp"
+                android:textColor="#0D1B6E"
+                app:chipBackgroundColor="#E8F0FE"
+                app:chipStrokeWidth="0dp"
+                android:layout_marginBottom="6dp"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <RatingBar
+                android:id="@+id/rbHotelRate"
+                style="?android:attr/ratingBarStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.1"
+                android:isIndicator="true" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

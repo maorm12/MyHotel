@@ -1,15 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@drawable/bg_splash">
 
-    <ImageView
-        android:id="@+id/myImageView"
-        android:layout_width="250dp"
-        android:layout_height="250dp"
-        android:src="@drawable/logo"
-        android:layout_centerInParent="true"/>
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/myImageView"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:src="@drawable/logo"
+            android:elevation="20dp"
+            android:scaleType="centerInside"
+            android:contentDescription="MyHotel Logo" />
+
+        <TextView
+            android:id="@+id/tvBrandName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MYHOTEL"
+            android:textSize="34sp"
+            android:fontFamily="sans-serif-black"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:letterSpacing="0.3"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PREMIUM EXPERIENCE"
+            android:textSize="12sp"
+            android:textColor="#8A9CCF"
+            android:letterSpacing="0.5" />
+
+    </LinearLayout>
 
     <ProgressBar
         android:id="@+id/progressBar"
@@ -19,5 +51,16 @@
         android:layout_centerHorizontal="true"
         android:indeterminateTint="#6200EE"
         android:layout_marginBottom="50dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/progressBar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="12dp"
+        android:text="מכינים לך את החדר..."
+        android:textColor="#B0C4DE"
+        android:textSize="14sp"
+        android:fontFamily="sans-serif-light" />
 
 </RelativeLayout>
