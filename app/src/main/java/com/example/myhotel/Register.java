@@ -39,7 +39,7 @@ public class Register extends AppCompatActivity {
 
         // 1. אתחול פיירבייס
         mAuth = FirebaseAuth.getInstance();
-        // שים לב: כאן אנחנו אומרים לו לשמור בתיקייה שנקראת Users
+        //  כאן אנחנו אומרים לו לשמור בתיקייה שנקראת Users
         myRef = FirebaseDatabase.getInstance().getReference("Users");
         sharedpreferences = getSharedPreferences(MyPREFERENCES, Context.MODE_PRIVATE);
 

@@ -176,10 +176,7 @@ public class SearchHotel extends AppCompatActivity {
 
 
 
-        if (filteredHotels.isEmpty() && !area.equals("הכל")) {
-            Toast.makeText(this, "לא נמצאו מלונות באזור " + area, Toast.LENGTH_SHORT).show();
 
-        }
 
     }
 }

@@ -19,7 +19,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 
-public class Login extends AppCompatActivity { // שים לב: אם לקובץ שלך קוראים LoginActivity, שנה את השם פה בהתאם
+public class Login extends AppCompatActivity { //
 
     private EditText etEmail, etPassword;
     private Button btnLogin;

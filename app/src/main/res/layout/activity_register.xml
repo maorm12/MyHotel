@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     REGISTER SCREEN — עיצוב חדש:
-    שדות הוחלפו ל-TextInputLayout OutlinedBox עם אייקונים מתאימים.
-    NestedScrollView כי על מסכים קטנים התוכן עשוי לחרוג.
-    הכותרת "הרשמה" קיבלה צבע #0D1B6E (כחול כהה) במקום הסגול.
-    שני שדות השם בשורה אחת (weight=1 כל אחד) לחיסכון במקום.
-    כפתור "הירשם" — MaterialButton עם cornerRadius=28dp.
+    .
+
     רקע: #F0F4FF (גוון כחלחל עדין) לאחידות עם שאר האפליקציה.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"

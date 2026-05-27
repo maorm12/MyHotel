@@ -50,7 +50,7 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
         holder.tvType.setText(hotel.getType());
         holder.ratingBar.setRating((float) hotel.getRate());
 
-        // --- קוד עם "מרגל" (DEBUG) ---
+        //
         String picName = hotel.getPic();
 
         if (picName != null && !picName.isEmpty()) {
@@ -60,7 +60,7 @@ public class HotelAdapter extends RecyclerView.Adapter<HotelAdapter.HotelViewHol
             holder.ivPic.setImageBitmap(ImageUtil.convertFrom64base(picName));
         }
         else{
-                // ה"מרגל" - הודעה שתגיד לנו מה השתבש
+                //
                 // זה יקפוץ רק אם הוא לא מוצא את התמונה
               //  Toast.makeText(parent.getContext(), "לא מוצא את הקובץ: " + picName, Toast.LENGTH_LONG).show();
 

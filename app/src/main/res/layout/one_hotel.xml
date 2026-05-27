@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    ONE_HOTEL (פריט ב-RecyclerView) — עיצוב חדש:
-    הוחלף LinearLayout רגיל ב-MaterialCardView עם elevation ו-cornerRadius=12dp.
-    תמונת המלון עוגלה (16dp על הפינות השמאליות).
-    שם המלון קיבל צבע #0D1B6E ו-textSize=18sp.
-    נוסף Chip (badge) קטן לסוג המלון בצבע #E8F0FE.
-    ה-RatingBar ירד מתחת לשם האזור.
-    גודל הפריט: גובה wrap_content, מרווח תחתי 10dp.
-    דרישה לא נדרשת — הכל עם ספריות קיימות.
+
 -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

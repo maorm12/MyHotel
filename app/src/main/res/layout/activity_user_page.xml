@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    USER PAGE (דף הבית אחרי התחברות) — עיצוב חדש:
-    רקע: bg_splash (גרדיאנט כחול) לאחידות עם דף הפתיחה.
-    כפתורי ניווט הפכו לכרטיסים (MaterialCardView) עם אייקון + טקסט.
-    סידור: 2 כרטיסים בשורה + כרטיס שלם מתחת (פרטי משתמש).
-    ברכת "ברוך הבא" + שם המשתמש בולטת בחלק העליון.
-    כל כרטיס: רקע כחול-כהה (#1A3A8F), פינות מעוגלות 16dp.
-    הסרת android:onClick — ינוהל בקוד Java.
+
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

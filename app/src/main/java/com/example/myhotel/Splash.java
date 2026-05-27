@@ -21,7 +21,7 @@ public class Splash extends AppCompatActivity {
         TextView brandName = findViewById(R.id.tvBrandName);
         View progressBar = findViewById(R.id.progressBar);
 
-        // --- התחלת האנימציות המשוגעות ---
+        // --- התחלת האנימציות ---
 
         // 1. אנימציה ללוגו: מופיע מכלום, גדל מעבר לגודלו המקורי וחוזר (Bounce Effect)
         logo.setAlpha(0f);
@@ -54,7 +54,7 @@ public class Splash extends AppCompatActivity {
                 .setStartDelay(1000)
                 .start();
 
-        // תהליכון המעבר למסך הבא (השארתי את הלוגיקה שלך עם תיקון קטן ל-Handler - מומלץ יותר ב-Android)
+        // תהליכון המעבר למסך הבא
         new android.os.Handler().postDelayed(new Runnable() {
             @Override
             public void run() {

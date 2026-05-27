@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    LOGIN SCREEN — עיצוב חדש:
-    רקע: bg_splash (גרדיאנט כחול) עם כרטיס לבן מרכזי (MaterialCardView).
-    שדות EditText הוחלפו ב-TextInputLayout OutlinedBox עם אייקונים.
-    כפתור "התחבר" — MaterialButton עם cornerRadius=28dp בצבע #4FC3F7.
-    קישור הרשמה שינה צבע ל-#4FC3F7 (לא הסגול הישן).
-    הכרטיס מרכזי באמצע המסך עם elevation=8dp ו-cornerRadius=24dp.
+
 -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

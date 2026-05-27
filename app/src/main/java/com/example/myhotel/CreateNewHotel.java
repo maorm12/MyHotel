@@ -73,7 +73,7 @@ public class CreateNewHotel extends AppCompatActivity {
                 String hotelType = spType.getSelectedItem() != null ? spType.getSelectedItem().toString() : "";
                 String imagePic = ImageUtil.convertTo64Base(ivIPic);
 
-                // כאן הסרתי את הבדיקה של hotelWeb
+                //
                 if (hotelName.isEmpty() || hotelDetails.isEmpty() ||
                         hotelArea.isEmpty() || hotellatStr.isEmpty() || hotelLangStr.isEmpty()) {
                     Toast.makeText(CreateNewHotel.this, "אנא מלא את כל השדות", Toast.LENGTH_SHORT).show();
