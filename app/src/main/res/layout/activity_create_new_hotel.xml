@@ -16,7 +16,7 @@
             android:background="#0D1B6E"
             app:title="הוספת מלון חדש"
             app:titleTextColor="#FFFFFF"
-            app:navigationIcon="?attr/homeAsUpIndicator" />
+            />
 
     </com.google.android.material.appbar.AppBarLayout>
 
